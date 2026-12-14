@@ -1286,9 +1286,15 @@ class MainActivity : AppCompatActivity() {
                     "can clear the clipboard. Fingerprint unlock keeps your password-1 key in the Android Keystore.\n\n" +
                     "LIMITS\n" +
                     "Forgotten passwords cannot be recovered. Anyone who knows your passwords can read your entries, " +
-                    "so keep them private. Version 3.0.", 14f
+                    "so keep them private. Version 3.1.", 14f
             )
         )
+        col.addView(button("Run self-test") {
+            toast("Testing...")
+            async({ Crypto.selfTest() }) { ok ->
+                toast(if (ok) "Self-test passed" else "Self-test FAILED")
+            }
+        })
         col.addView(button("Back") { showSettings() })
         scrollable(col)
     }
